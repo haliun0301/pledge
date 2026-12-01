@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { PhoneFrame } from './src/components/PhoneFrame';
 import { Circle, Goal, Pledge } from './src/data/mock';
 import { CheckIn } from './src/screens/CheckIn';
 import { CreateGoal } from './src/screens/CreateGoal';
@@ -28,7 +29,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <StatusBar style="light" />
-      {screen}
+      <PhoneFrame>{screen}</PhoneFrame>
     </SafeAreaProvider>
   );
 }
