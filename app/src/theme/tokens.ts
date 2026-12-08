@@ -2,17 +2,17 @@
 // until the mood board and materials steps are done.
 
 export const colors = {
-  bg: '#0B1220',
-  surface: '#141C2E',
-  surfaceRaised: '#1B2540',
-  border: '#26324F',
-  text: '#F2F5FB',
-  textMuted: '#9AA7C2',
-  accent: '#6EA8FF',
-  accentText: '#0B1220',
-  success: '#5FD3A3',
-  warning: '#F2B35E',
-  danger: '#F0707A',
+  bg: '#F6F6F4',
+  surface: 'rgba(255,255,255,0.82)',
+  surfaceRaised: '#FFFFFF',
+  border: '#E4E4E2',
+  text: '#191A20',
+  textMuted: '#929296',
+  accent: '#191C28',
+  accentText: '#FFFFFF',
+  success: '#79A98A',
+  warning: '#D99A57',
+  danger: '#FF3B30',
 };
 
 // Spacing in multiples of 4.

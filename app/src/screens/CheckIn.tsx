@@ -7,7 +7,7 @@ import { colors, space, type } from '../theme/tokens';
 
 type Phase = 'submit' | 'waiting' | 'confirmed' | 'rejected';
 
-export function CheckIn({ goal, circle, onRestart }: { goal: Goal; circle: Circle; onRestart: () => void }) {
+export function CheckIn({ goal, circle, onRestart, onBack }: { goal: Goal; circle: Circle; onRestart: () => void; onBack: () => void }) {
   const [proofText, setProofText] = useState('');
   const [phase, setPhase] = useState<Phase>('submit');
   const [loading, setLoading] = useState(false);
@@ -47,6 +47,7 @@ export function CheckIn({ goal, circle, onRestart }: { goal: Goal; circle: Circl
         title="Today's check-in"
         subtitle={`${goal.minimumAction}. Show your circle you did it.`}
         footer={<Button label="Send to circle" onPress={submit} disabled={!proofText.trim()} loading={loading} />}
+        onBack={onBack}
       >
         <Field
           label="Proof (text for now, photo coming)"
@@ -72,6 +73,7 @@ export function CheckIn({ goal, circle, onRestart }: { goal: Goal; circle: Circl
             <Button label="Friend rejects" variant="secondary" onPress={() => simulateFriend(false)} loading={loading} />
           </>
         }
+        onBack={onBack}
       >
         <Card>
           <Text style={type.body}>{checkIn?.proofText}</Text>

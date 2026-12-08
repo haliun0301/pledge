@@ -4,7 +4,7 @@ import { Button, Card, Screen } from '../components/ui';
 import { api, Circle, Goal } from '../data/mock';
 import { colors, radius, space, type } from '../theme/tokens';
 
-export function InviteCircle({ goal, onDone }: { goal: Goal; onDone: (circle: Circle) => void }) {
+export function InviteCircle({ goal, onDone, onBack }: { goal: Goal; onDone: (circle: Circle) => void; onBack: () => void }) {
   const [circle, setCircle] = useState<Circle | null>(null);
   const [error, setError] = useState(false);
 
@@ -15,9 +15,10 @@ export function InviteCircle({ goal, onDone }: { goal: Goal; onDone: (circle: Ci
   if (error) {
     return (
       <Screen
-        step="Step 3 of 4"
+        step="Step 3 of 3"
         title="Couldn't create your circle"
         subtitle="Check your connection and try again."
+        onBack={onBack}
       >
         <Button label="Try again" onPress={() => { setError(false); api.createCircle(goal.id).then(setCircle, () => setError(true)); }} />
       </Screen>
@@ -26,7 +27,7 @@ export function InviteCircle({ goal, onDone }: { goal: Goal; onDone: (circle: Ci
 
   if (!circle) {
     return (
-      <Screen step="Step 3 of 4" title="Creating your circle">
+      <Screen step="Step 3 of 3" title="Creating your circle">
         <ActivityIndicator color={colors.accent} />
       </Screen>
     );
@@ -34,9 +35,10 @@ export function InviteCircle({ goal, onDone }: { goal: Goal; onDone: (circle: Ci
 
   return (
     <Screen
-      step="Step 3 of 4"
+      step="Step 3 of 3"
       title="Bring your people"
       subtitle="They'll confirm your check-ins, and you'll confirm theirs."
+      onBack={onBack}
       footer={
         <>
           <Button

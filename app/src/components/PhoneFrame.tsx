@@ -33,9 +33,9 @@ export function PhoneFrame({ children }: { children: React.ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  backdrop: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#05080F' },
+  backdrop: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF' },
   device: {
-    backgroundColor: '#000',
+    backgroundColor: '#1D1D1F',
     borderRadius: DEVICE.radius + DEVICE.bezel,
     padding: DEVICE.bezel,
     borderWidth: 1,
@@ -58,6 +58,6 @@ const styles = StyleSheet.create({
     width: 110,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#000',
+    backgroundColor: '#1D1D1F',
   },
 });

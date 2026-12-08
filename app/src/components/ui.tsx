@@ -19,16 +19,19 @@ export function Screen({
   step,
   children,
   footer,
+  onBack,
 }: {
   title: string;
   subtitle?: string;
   step?: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  onBack?: () => void;
 }) {
   return (
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        {onBack ? <Pressable accessibilityRole="button" accessibilityLabel="Go back" onPress={onBack} style={styles.backButton}><Text style={styles.backText}>‹  Back</Text></Pressable> : null}
         {step ? <Text style={type.caption}>{step}</Text> : null}
         <Text style={[type.title, { marginTop: space.xs }]}>{title}</Text>
         {subtitle ? (
@@ -129,6 +132,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   content: { padding: space.xl, paddingTop: space.xxl * 2, paddingBottom: space.xxl * 3 },
   footer: { padding: space.xl, paddingBottom: space.xxl, gap: space.md },
+  backButton: { minHeight: minTapTarget, justifyContent: 'center', alignSelf: 'flex-start', marginBottom: space.sm },
+  backText: { color: colors.accent, fontSize: 16, fontWeight: '600' },
   card: {
     backgroundColor: colors.surface,
     borderRadius: radius.card,
